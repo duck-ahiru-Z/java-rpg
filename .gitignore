@@ -1,0 +1,7 @@
+/bin/
+/.metadata/
+*.class
+*.zip
+*.log
+.DS_Store
+Thumbs.db
