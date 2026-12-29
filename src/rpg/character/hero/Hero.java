@@ -13,7 +13,7 @@ public class Hero extends AbstractCharacter {
 		this.job = "普通のヒーロー";
 	}
 
-	public String getjob() {
+	public String getJob() {
 		return job;
 	}
 
@@ -31,7 +31,7 @@ public class Hero extends AbstractCharacter {
 
 		while (true) {
 
-			System.out.println(getName() + "(" + job + ")の行動;1:戦う 2:逃げる");
+			System.out.println(getName() + "(" + job + ")の行動:1:戦う 2:逃げる");
 
 			int choice = ScanCommand.scan();
 
