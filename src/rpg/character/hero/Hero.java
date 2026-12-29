@@ -1,22 +1,19 @@
 package rpg.character.hero;
 
+import rpg.ScanCommand;
 import rpg.character.AbstractCharacter;
+import rpg.character.AbstractParty;
 
-
-//理解しているアピールが難しいのでコメントで書きます
-//ファイル管理もしやすいのである程度細かく書いています
-//AbstractCharacterを継承して、勇者固有の職業や逃走、休息処理を追加した
 public class Hero extends AbstractCharacter {
 
 	protected String job;
 
 	public Hero(String name, int hp, int attack) {
-		//親クラスのコンストラクタを呼び出して共通の変数を初期化する
 		super(name, hp, attack);
 		this.job = "普通のヒーロー";
 	}
 
-	public String getJob() {
+	public String getjob() {
 		return job;
 	}
 
@@ -27,6 +24,56 @@ public class Hero extends AbstractCharacter {
 
 	public void rest() {
 		gotHeal(getMaxHp());
+	}
+
+	@Override
+	protected void command(AbstractParty allies, AbstractParty enemies) {
+
+		while (true) {
+
+			System.out.println(getName() + "(" + job + ")の行動;1:戦う 2:逃げる");
+
+			int choice = ScanCommand.scan();
+
+			if (choice == 1) {
+				attack(enemies);
+				return;
+			}
+
+			if (choice == 2) {
+				run();
+				return;
+			}
+
+		}
+	}
+
+	@Override
+	protected AbstractCharacter selectTarget(AbstractParty targets) {
+		AbstractCharacter[] members = targets.getMembers();
+
+		while (true) {
+			System.out.println("対象は");
+
+			boolean found = false;
+
+			for (int i = 0; i < members.length; i++) {
+				if (!members[i].isDead() && !members[i].isEscaped()) {
+					System.out.println(i + ":" + members[i].getName());
+					found = true;
+				}
+			}
+
+			if (!found) {
+				return null;
+			}
+
+			int n = ScanCommand.scan();
+
+			if (n >= 0 && n < members.length && !members[n].isDead() && !members[n].isEscaped()) {
+				return members[n];
+			}
+		}
 	}
 
 }
