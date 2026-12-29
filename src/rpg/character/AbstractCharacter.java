@@ -1,5 +1,7 @@
 package rpg.character;
 
+import java.util.Random;
+
 //理解しているアピールが難しいのでコメントで書きます
 //ファイル管理もしやすいのである程度細かく書いています
 //勇者とモンスターに共通する変数や処理をまとめた抽象クラス
@@ -87,6 +89,33 @@ public abstract class AbstractCharacter {
 		}
 	}
 	
-	
+	//勇者とモンスターで行動の決め方が異なるため子クラスで実装する
+	protected abstract void command (AbstractParty allies, AbstractParty enemies);
+	protected abstract AbstractCharacter selectTarget(AbstractParty targets);
 
+	//戦闘開始時に逃走状態を解除する
+	public void init() {
+		escaped = false;
+	}
+	
+	//相手のパーティーから一人選んで攻撃する
+	public boolean attack(AbstractParty enemies) {
+		AbstractCharacter target = selectTarget(enemies);
+		
+		if (target == null || target.isDead() || target.isEscaped()) {
+			return false;
+		}
+		
+		Random random = new Random();
+		
+		int power = random.nextInt(attack) + attack;
+		
+		int damage = target.gotDamage(power);
+		
+		System.out.println(name + "の攻撃" + target.getName() + "に" + damage + "のダメージ");
+		
+		target.actionStatus();
+		
+		return true;
+	}
 }
