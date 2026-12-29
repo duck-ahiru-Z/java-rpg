@@ -61,61 +61,62 @@ public abstract class AbstractCharacter {
 	public boolean isDead() {
 		return hp <= 0;
 	}
-	
-	public int gotDamage (int damage) {
+
+	public int gotDamage(int damage) {
 		if (hp - damage < 0) {
 			damage = hp;
-			hp =0;
-		}else{
+			hp = 0;
+		} else {
 			hp = hp - damage;
 		}
 		return damage;
- 	}
-	
-	public int gotHeal(int heal) {
-	    if (this.hp + heal < this.maxHp) {
-	        this.hp += heal;
-	    } else {
-	        heal = this.maxHp - this.hp;
-	        hp = this.maxHp;
-	    }
-	    return heal;
 	}
 
-	
+	public int gotHeal(int heal) {
+		if (this.hp + heal < this.maxHp) {
+			this.hp += heal;
+		} else {
+			heal = this.maxHp - this.hp;
+			hp = this.maxHp;
+		}
+		return heal;
+	}
+
 	public void actionStatus() {
-		if(this.isDead()){		
-			System.out.println(name +"は倒れた");
+		if (this.isDead()) {
+			System.out.println(name + "は倒れた");
 		}
 	}
-	
+
 	//勇者とモンスターで行動の決め方が異なるため子クラスで実装する
-	protected abstract void command (AbstractParty allies, AbstractParty enemies);
+	protected abstract void command(AbstractParty allies, AbstractParty enemies);
+
 	protected abstract AbstractCharacter selectTarget(AbstractParty targets);
 
 	//戦闘開始時に逃走状態を解除する
 	public void init() {
 		escaped = false;
 	}
-	
+
 	//相手のパーティーから一人選んで攻撃する
+	// 引数をAbstractParty型にすることで、相手の種類ごとに攻撃メソッドを作成する必要がなくなる
 	public boolean attack(AbstractParty enemies) {
 		AbstractCharacter target = selectTarget(enemies);
-		
+
 		if (target == null || target.isDead() || target.isEscaped()) {
 			return false;
 		}
-		
+
 		Random random = new Random();
-		
+
 		int power = random.nextInt(attack) + attack;
-		
+
 		int damage = target.gotDamage(power);
-		
+
 		System.out.println(name + "の攻撃" + target.getName() + "に" + damage + "のダメージ");
-		
+
 		target.actionStatus();
-		
+
 		return true;
 	}
 }

@@ -2,14 +2,15 @@ package rpg.character.hero;
 
 import rpg.character.AbstractCharacter;
 import rpg.character.AbstractParty;
-
+//AbstractPartyを継承し、勇者のパーティに必要な処理を追加した
 public class HeroParty extends AbstractParty {
 
 	public HeroParty(AbstractCharacter[] heros) {
 		super(heros);
 
 	}
-
+	
+	// rest()はHeroクラスで定義しているため、Hero型にキャストして呼び出す
 	public void rest() {
 		for (AbstractCharacter member : getMembers()) {
 			((Hero) member).rest();

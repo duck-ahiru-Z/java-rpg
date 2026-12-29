@@ -3,13 +3,13 @@ package rpg.character.hero;
 import rpg.ScanCommand;
 import rpg.character.AbstractCharacter;
 import rpg.character.AbstractParty;
-
+//AbstractCharacterを継承し、勇者固有の職業や行動を追加した
 public class Hero extends AbstractCharacter {
 
 	protected String job;
 
 	public Hero(String name, int hp, int attack) {
-		super(name, hp, attack);
+		super(name, hp, attack);// 親クラスのコンストラクタで共通の変数を初期化する
 		this.job = "普通のヒーロー";
 	}
 
@@ -26,6 +26,7 @@ public class Hero extends AbstractCharacter {
 		gotHeal(getMaxHp());
 	}
 
+	// 親クラスの抽象メソッドをオーバーライドし、勇者はキーボード入力で行動を決定する
 	@Override
 	protected void command(AbstractParty allies, AbstractParty enemies) {
 
@@ -47,7 +48,7 @@ public class Hero extends AbstractCharacter {
 
 		}
 	}
-
+	// 死亡したキャラクターと逃走したキャラクターを攻撃対象から除外する
 	@Override
 	protected AbstractCharacter selectTarget(AbstractParty targets) {
 		AbstractCharacter[] members = targets.getMembers();
