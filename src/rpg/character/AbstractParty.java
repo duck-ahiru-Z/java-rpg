@@ -46,7 +46,7 @@ public abstract class AbstractParty {
 				return "ESCAPE";
 			}
 		}
-		return "CONTNUE";
+		return "CONTINUE";
 	}
 	
 
