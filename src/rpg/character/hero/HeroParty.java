@@ -32,6 +32,9 @@ public class HeroParty extends AbstractParty {
 		else if (hero.isDead()) {
 			System.out.print("死亡 ");
 		}
+		else {
+			System.out.print(hero.getHp() + " ");
+		}
 	}
 	
 	//パーティー全員の状態を表示する
